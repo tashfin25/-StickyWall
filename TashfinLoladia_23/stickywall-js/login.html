@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login - StickyWall</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <form id="loginForm" class="auth-card">
+      <h1>📌 StickyWall</h1>
+      <p class="sub">Login to see your notes</p>
+      <div id="error" class="error" hidden></div>
+      <input type="email" id="username" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password (min 6 letters)" required>
+      <button type="submit" class="btn primary">Login</button>
+      <button type="button" id="signupBtn" class="btn">Create account</button>
+    </form>
+  </div>
+  <script src="firebase-config.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

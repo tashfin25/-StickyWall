@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quotes - StickyWall</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>📌 StickyWall</h1>
+    <nav class="nav">
+      <a href="index.html">📝 Notes</a>
+      <a href="quotes.html" class="active">💬 Quotes</a>
+    </nav>
+    <div class="actions">
+      <span id="hello" class="hello"></span>
+      <button id="logoutBtn" class="btn">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="quote-card">
+      <blockquote id="quoteText">Loading...</blockquote>
+      <cite id="quoteAuthor"></cite>
+      <div class="quote-buttons">
+        <button id="newBtn" class="btn">🔄 New quote</button>
+        <button id="addBtn" class="btn primary">📌 Add to my wall</button>
+      </div>
+    </div>
+    <p id="msg" class="quote-msg"></p>
+  </main>
+
+  <script src="firebase-config.js"></script>
+  <script src="quotes.js"></script>
+</body>
+</html>

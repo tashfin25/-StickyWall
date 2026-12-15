@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StickyWall</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>📌 StickyWall</h1>
+    <nav class="nav">
+      <a href="index.html" class="active">📝 Notes</a>
+      <a href="quotes.html">💬 Quotes</a>
+    </nav>
+    <input type="search" id="search" placeholder="Search notes...">
+    <div class="actions">
+      <span id="hello" class="hello"></span>
+      <button id="themeBtn" class="icon-btn" title="Toggle dark mode">🌙</button>
+      <button id="exportBtn" class="btn" title="Download a backup of all notes">Export</button>
+      <button id="importBtn" class="btn" title="Load notes from a backup file">Import</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <button id="logoutBtn" class="btn">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Progress tracker -->
+    <section class="progress">
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <p id="progressText"></p>
+      <div class="filters">
+        <button class="filter btn active" data-status="all">All</button>
+        <button class="filter btn" data-status="todo">⏳ To Do</button>
+        <button class="filter btn" data-status="ongoing">🚧 Ongoing</button>
+        <button class="filter btn" data-status="finished">✅ Finished</button>
+      </div>
+    </section>
+
+    <p class="hint">Tip: drag a note to reorder it. Pinned notes always stay on top.</p>
+    <div id="board" class="board"></div>
+    <div id="empty" class="empty" hidden>No notes yet. Click the + button to add your first one ✨</div>
+  </main>
+
+  <button id="addBtn" class="fab" title="New note">+</button>
+
+  <!-- Add / Edit modal -->
+  <div id="modal" class="modal" hidden>
+    <form id="noteForm" class="modal-card">
+      <h2 id="modalTitle">New note</h2>
+      <input type="hidden" id="noteId">
+      <input type="text" id="noteTitle" placeholder="Title" maxlength="120">
+      <textarea id="noteContent" placeholder="Write something..." rows="6"></textarea>
+      <select id="noteStatus">
+        <option value="todo">⏳ To Do</option>
+        <option value="ongoing">🚧 Ongoing</option>
+        <option value="finished">✅ Finished</option>
+      </select>
+      <div class="swatches" id="swatches"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn" id="cancelBtn">Cancel</button>
+        <button type="submit" class="btn primary">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
